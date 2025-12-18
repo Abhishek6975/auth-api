@@ -1,0 +1,18 @@
+
+version: "3.8"
+
+services:
+  spring-app:
+    build: .
+    image: auth-api:0.0.1
+    container_name: spring-boot-app
+    ports:
+      - "8080:8080"
+    volumes:
+      - h2-data:/data
+    environment:
+      SPRING_PROFILES_ACTIVE: test
+    restart: always
+
+volumes:
+  h2-data:

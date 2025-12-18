@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: authentication-api
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/auth_servicesdb
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: ${DB_USER:root}
+    password: ${DB_PSWD:abhi123}
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: true
+    show-sql: true
+
+security:
+  jwt:
+    secret: ${JWT_SECRET:9b14f5e214dbbb19a11d93714c20e9e0f91bd2920e423a9233f939dc881fa74a}
+    issuer: ${JWT_ISSUER:auth-backend}
+    access-ttl-seconds: ${JWT_ACCESS_TTL_SECONDS:3600}
+
+server:
+  port: 8082
